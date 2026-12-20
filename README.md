@@ -10,6 +10,8 @@ Google Play から入れた YouTube と Disney+ を、別に作った Android �
 
 APK は [Releases](https://github.com/aRaikoFunakami/overlay-video-controller/releases/tag/v0.1) に置いています（ビルド不要、手順は「[試す手順](#試す手順)」）。ライセンスは MIT です。
 
+ソースコードは GitHub の [aRaikoFunakami/overlay-video-controller](https://github.com/aRaikoFunakami/overlay-video-controller) にあります。アプリのコードは [`app/src/main/java/dev/overlaycontroller/`](https://github.com/aRaikoFunakami/overlay-video-controller/tree/main/app/src/main/java/dev/overlaycontroller) の Kotlin のファイルで、記事に載せたコードはそこからの抜粋です。
+
 Android アプリを Kotlin で書いたことがある読者を想定しています。公式のキャスト（Google Cast）、iOS、Android TV と Android Automotive は扱いません。
 
 ## 外部のアプリから操作するための Android API
@@ -66,6 +68,18 @@ flowchart LR
 
 Disney+ では、2 と 4 の一部が YouTube と違います（[Disney+ の場合](#disney-の場合)）。
 
+図の部品と、ソースコードのファイルの対応です。
+
+| 部品 | ファイル |
+|---|---|
+| `HookService`（タップの横取り、URL の取得） | [HookService.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/HookService.kt)、番組カードの見分け方は [Cards.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/Cards.kt) |
+| 選択画面 | [Overlay.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/Overlay.kt) |
+| 操作バー | [ControlPanel.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/ControlPanel.kt) |
+| `MediaAccess`、`MediaController` での操作、同期の開始 | [Media.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/Media.kt) |
+| 時計合わせ | [Clock.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/Clock.kt) |
+| `ReceiverService`（受信と、受け付ける URL の確認） | [ReceiverService.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/ReceiverService.kt)、[Link.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/Link.kt) |
+| `PressService`（Disney+ のボタンを押す） | [Press.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/Press.kt) |
+
 ## 1. 番組カードのタップを横取りする
 
 YouTube では、一覧の番組カードを押すと、すぐにその端末で再生が始まります。その前に選択画面を出すには、カードへのタップを YouTube より先に受け取る必要があります。ここでは、アプリに届く前にタップを受け取り、必要なときだけアプリへ渡すことを「横取り」と呼びます。
@@ -73,6 +87,8 @@ YouTube では、一覧の番組カードを押すと、すぐにその端末で
 Android 13（API 33）で、`AccessibilityService` に `TouchInteractionController` が加わりました。ユーザー補助のサービスがタッチ探索モード（TalkBack が使うモードで、指で触れた UI 要素を読み上げ、ダブルタップで押す）を要求すると、指の動きは動画アプリに届く前に `MotionEvent` としてサービスに来ます。`requestDelegating()` を呼ぶと、その指の操作は下のアプリへそのまま渡ります。
 
 指が触れた瞬間（`ACTION_DOWN`）に、指の下が番組カードかを UI ツリーで調べます。カードでなければすぐに下のアプリへ渡すので、スクロールやボタンはふだんどおり動きます。カードなら保持しておき、指が離れたら（`ACTION_UP`）動画アプリの代わりに選択画面を出します。
+
+抜粋元: [HookService.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/HookService.kt)
 
 ```kotlin
 // HookService.kt（抜粋、ログ出力を省いた）
@@ -149,6 +165,8 @@ sequenceDiagram
   O->>O: 読み取った URL を送る
 ```
 
+抜粋元: [HookService.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/HookService.kt)
+
 ```kotlin
 // HookService.kt（抜粋）
 val text = windows.firstNotNullOfOrNull { w ->
@@ -161,6 +179,8 @@ Pixel Tablet で各 10 回試し、すべて取れました。押してから UR
 番組を開いて再生画面の共有ボタンから取る方法は使いませんでした。送信側で再生が始まってしまうためです。
 
 受信側は、受け取った URL を `ACTION_VIEW` の `Intent` で開きます。YouTube は、直前と同じ URL の `Intent` を無視して開き直しませんでした。そのため、毎回違う値のクエリパラメータを付けています。
+
+抜粋元: [ReceiverService.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/ReceiverService.kt)
 
 ```kotlin
 // ReceiverService.kt
@@ -176,6 +196,8 @@ fun videoIntent(link: String): Intent {
 2 台で動画が開いたあとは、それぞれの YouTube に再生・一時停止・シークを送り、再生位置を読みます。これが 4 章の同期再生の土台になります。
 
 通知へのアクセスを許可されたアプリは、`MediaSessionManager.getActiveSessions` に自分の `NotificationListenerService` を渡すと、他のアプリのメディアセッションの一覧を受け取れます。そこから得た `MediaController` で、再生・一時停止・`seekTo` を送り、再生状態と位置を読みます。
+
+抜粋元: [Media.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/Media.kt)
 
 ```kotlin
 // Media.kt
@@ -222,6 +244,8 @@ sequenceDiagram
 
 時計合わせは NTP と同じ考え方です。相手の時計は往復の真ん中で読まれたとみなし、誤差は最大で往復時間の半分になります。100 回のうち往復が最も短かった回を使います。
 
+抜粋元: [Clock.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/Clock.kt)
+
 ```kotlin
 // Clock.kt（抜粋）
 val samples = (1..n).map {
@@ -239,6 +263,8 @@ Wi-Fi の遅れはまとまって起きることがあるので、10ms おきに
 `PREP` のあと、読み込みを待つ間も、同じ接続で 20ms ごとに `?` を送り続けます。接続が 3 秒空いたあとに送った `START` が、Galaxy に届くまで 6 秒かかったことがあったためです（Wi-Fi の省電力が原因と推定しています）。開始時刻を 1 秒後にしているのも、`START` が届くまでの余裕です。1 秒も測って決めた値ではありません。
 
 開始は、共通の時刻の 20ms 前まで眠り、あとは時刻になるまでループで待って `play()` を呼びます。`Thread.sleep` は指定した時間より遅れて戻ることがあるので、最後だけループで待ちます。20ms は余裕として決めた値です。
+
+抜粋元: [Media.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/Media.kt)
 
 ```kotlin
 // Media.kt（抜粋）
@@ -262,7 +288,7 @@ yt.transportControls.play()
 3. scrcpy で 2 台の画面を録画する。
 4. 録画の各コマから、動画のタイムコードと共通の時刻を OCR で読み、「動画の位置 − 共通の時刻」を 2 台で比べる。
 
-60fps の動画を 60Hz の画面で再生しているので、1 コマ（約 17ms）単位でずれが出ます。スクリプトは `tools/scripts/frame_skew.py` で、使い方はファイルの先頭のコメントにあります。テスト動画には、タイムコード入りの 60fps の YouTube 動画（[Xs4H1zfSYRQ](https://www.youtube.com/watch?v=Xs4H1zfSYRQ)）を使いました。共通の時刻の表示と計測用の同期開始は、adb から送るデバッグ用のブロードキャストで行います（`android.permission.DUMP` で保護しているので、adb の shell からしか送れません）。コマンドは `ReceiverService.kt` の先頭のコメントにあります。
+60fps の動画を 60Hz の画面で再生しているので、1 コマ（約 17ms）単位でずれが出ます。スクリプトは [tools/scripts/frame_skew.py](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/tools/scripts/frame_skew.py) で、使い方はファイルの先頭のコメントにあります。テスト動画には、タイムコード入りの 60fps の YouTube 動画（[Xs4H1zfSYRQ](https://www.youtube.com/watch?v=Xs4H1zfSYRQ)）を使いました。共通の時刻の表示と計測用の同期開始は、adb から送るデバッグ用のブロードキャストで行います（`android.permission.DUMP` で保護しているので、adb の shell からしか送れません）。コマンドは [ReceiverService.kt](https://github.com/aRaikoFunakami/overlay-video-controller/blob/main/app/src/main/java/dev/overlaycontroller/ReceiverService.kt) の先頭のコメントにあります。
 
 ### 結果（YouTube）
 

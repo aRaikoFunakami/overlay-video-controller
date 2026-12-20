@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -18,6 +20,17 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
+    // Release signing: a key kept outside the repository. Without the file the release APK is built unsigned.
+    val keyFile = file(providers.gradleProperty("ovc.signing").getOrElse(
+        "${System.getProperty("user.home")}/.android-keys/overlay-video-controller.properties"))
+    val release = if (keyFile.exists()) signingConfigs.create("release") {
+        val k = Properties().apply { keyFile.inputStream().use { load(it) } }
+        storeFile = file(k.getProperty("storeFile"))
+        storePassword = k.getProperty("storePassword")
+        keyAlias = k.getProperty("keyAlias")
+        keyPassword = k.getProperty("keyPassword")
+    } else null
+    buildTypes { getByName("release") { signingConfig = release } }
 }
 
 kotlin { jvmToolchain(17) }

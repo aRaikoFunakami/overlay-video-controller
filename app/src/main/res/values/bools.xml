@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The tap hook (HookService) needs TouchInteractionController, API 33. -->
+    <bool name="hook_supported">false</bool>
+    <!-- PressService (devlog 43) stands in for HookService where the hook does not run. -->
+    <bool name="press_needed">true</bool>
+</resources>

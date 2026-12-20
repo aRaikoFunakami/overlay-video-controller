@@ -1,0 +1,4 @@
+<resources>
+    <string name="hook_service_description">TVer と YouTube で番組を選んだとき、再生する前に「この端末 / 別の端末」を選ぶ画面を出します。画面の内容を読み取り、タップを判定します。</string>
+    <string name="press_service_description">ほかの端末から Disney+ の同期再生が送られてきたとき、この端末の Disney+ で、送った側と同じ話の再生ボタンを押します。画面の内容を読み取ります。</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="hook_supported">true</bool>
+    <!-- PressService (devlog 43) stands in for HookService where the hook does not run. -->
+    <bool name="press_needed">false</bool>
+</resources>

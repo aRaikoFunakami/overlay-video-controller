@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The control bar's "sync with another device" button (devlog 46): two overlapping rings, the same pair as the
+     同期中 card's logo (SyncBadge), not Material's "sync" arrows, which read as reload (devlog 47). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:fillColor="#00000000"
+        android:pathData="M2.5,12a6,6 0,1 0,12 0a6,6 0,1 0,-12 0" />
+    <path android:strokeColor="#FF5EEAD4" android:strokeWidth="2" android:fillColor="#00000000"
+        android:pathData="M9.5,12a6,6 0,1 0,12 0a6,6 0,1 0,-12 0" />
+</vector>

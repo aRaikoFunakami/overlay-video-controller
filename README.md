@@ -1,14 +1,14 @@
 # YouTube を改変せずに外部のアプリから操作し2 台で同期再生する
 
-Google Play から入れた YouTube と Disney+ を、別に作った Android アプリから操作し、2 台のタブレットで同じ場面から再生を始めさせました。動画アプリには手を入れていません。アプリが使っているのは公開されている Android API だけで、root、adb、改造版のアプリは使っていません。
+Google Play からインストールした改変なしの YouTube と Disney+ アプリを、別に作った Android アプリから操作し、2 台のタブレットで同じ場面から同期再生させる技術検証を行いました。作成したアプリは公開されている Android API のみ利用し、root化、adb などは使用していません。
 
 ![2 台の同期再生](https://raw.githubusercontent.com/aRaikoFunakami/overlay-video-controller/main/docs/images/sync-youtube.gif)
 
-左が Pixel Tablet（送信側）、右が Galaxy Tab S5e（受信側）の画面録画です。YouTube の一覧で動画を押すと選択画面が出て、「Galaxy Tab S5e」を選ぶと 2 台で再生が始まります。
+左が Pixel Tablet（送信側）、右が Galaxy Tab S5e（受信側）の画面録画です。YouTube の一覧で動画を押すと、通常なら表示されない再生するデバイスを選択するダイアログが挿入され表示されます。そのダイアログで「Galaxy Tab S5e」を選ぶと 2 台で再生が始まります。
 
 ![画面遷移](https://raw.githubusercontent.com/aRaikoFunakami/overlay-video-controller/main/docs/images/screen-flow.png)
 
-YouTube では、一覧の番組カードを押すと、すぐにその端末で再生が始まります。このアプリは、そのタップを YouTube に届く前に受け取り、一覧と再生画面の間に選択画面を差し込みます。YouTube の画面遷移はそのままで、選択画面は YouTube の上に重ねて表示しているだけです。「この端末で再生」を選ぶと、ふだんどおりこの端末で再生します。別の端末を選ぶと、動画の URL をその端末へ送り、2 台で再生を始めます。
+YouTube アプリの通常の挙動では、一覧の番組カードを押すと、すぐにその端末で再生が始まります。このアプリは、そのタップを YouTube に届く前に受け取り、一覧と再生画面の間に選択画面を差し込みます。YouTube の画面遷移はそのままで、選択画面は YouTube の上に重ねて表示しているだけです。「この端末で再生」を選ぶと、ふだんどおりこの端末で再生します。「別の端末」を選ぶと、動画の URL をその端末へ送り、2 台で再生を始めます。
 
 カメラで 2 台を並べて撮った動画です。
 

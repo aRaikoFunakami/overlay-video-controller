@@ -6,9 +6,13 @@ Google Play から入れた YouTube と Disney+ を、別に作った Android �
 
 左が Pixel Tablet（送信側）、右が Galaxy Tab S5e（受信側）の画面録画です。YouTube の一覧で動画を押すと選択画面が出て、「Galaxy Tab S5e」を選ぶと 2 台で再生が始まります。
 
+![画面遷移](https://raw.githubusercontent.com/aRaikoFunakami/overlay-video-controller/main/docs/images/screen-flow.png)
+
+YouTube では、一覧の番組カードを押すと、すぐにその端末で再生が始まります。このアプリは、そのタップを YouTube に届く前に受け取り、一覧と再生画面の間に選択画面を差し込みます。YouTube の画面遷移はそのままで、選択画面は YouTube の上に重ねて表示しているだけです。「この端末で再生」を選ぶと、ふだんどおりこの端末で再生します。別の端末を選ぶと、動画の URL をその端末へ送り、2 台で再生を始めます。
+
 カメラで 2 台を並べて撮った動画: [YouTube](https://youtu.be/skFwb6G0fPU) / [Disney+](https://youtu.be/6Vk5fZwb9YI)
 
-APK は [Releases](https://github.com/aRaikoFunakami/overlay-video-controller/releases/tag/v0.1) に置いています（ビルド不要、手順は「[試す手順](#試す手順)」）。ライセンスは MIT です。
+APK は [Releases](https://github.com/aRaikoFunakami/overlay-video-controller/releases/tag/v0.1) に置いています（ビルド不要、手順は「[実際に確認してみる](#実際に確認してみる)」）。ライセンスは MIT です。
 
 ソースコードは GitHub の [aRaikoFunakami/overlay-video-controller](https://github.com/aRaikoFunakami/overlay-video-controller) にあります。アプリのコードは [`app/src/main/java/dev/overlaycontroller/`](https://github.com/aRaikoFunakami/overlay-video-controller/tree/main/app/src/main/java/dev/overlaycontroller) の Kotlin のファイルで、記事に載せたコードはそこからの抜粋です。
 
@@ -326,14 +330,24 @@ Disney+ のリンクを `Intent` で開くと、作品のページまでしか�
 
 Disney+ の再生画面は、スクリーンショットや画面録画では黒く写ります。上の GIF はカメラで撮った映像です。ずれは、プレーヤーの時刻表示の秒が変わる瞬間を、ユーザー補助で読んで共通の時刻で記録して測りました。2 回の中央値は 149ms と 161ms（Pixel が先）でした。Disney+ のメディアセッションが報告する位置は、Galaxy では時刻表示と数百 ms 食い違うことがあり、ずれの確認には使えませんでした。
 
-## 試す手順
+## 実際に確認してみる
 
-必要なもの:
+確認した環境:
 
 - 送信側: Android 13 以上（タップの横取りに API 33 が必要）。確かめた端末は Pixel Tablet（Android 17）。
 - 受信側: Android 9 以上。確かめた端末は Galaxy Tab S5e（Android 9）。
 - 2 台が同じ Wi-Fi につながっていること。
 - 2 台に YouTube アプリ。Disney+ を使う場合は、2 台に Disney+ アプリと、ログイン済みの契約が必要です。
+
+注意:
+
+このアプリは、外部のアプリから動画アプリを操作できることを確かめるための試作です。不具合が多く残っています。分かっているものは次のとおりです。
+
+- YouTube のショート動画は、同期再生と操作バーに対応していません。受信側で開くだけです。
+- Disney+ では、番組を押しても選択画面が出ないことがあります。
+- 広告と、次の動画の自動再生には対応していません。広告が入ったときの動きは確かめていません。
+- 再生速度は変えられません。
+- 動画アプリの UI が変わると、番組カードの見分けや URL の取得が動かなくなります。
 
 許可する前に、それぞれの許可で何ができるようになるかを書いておきます。
 

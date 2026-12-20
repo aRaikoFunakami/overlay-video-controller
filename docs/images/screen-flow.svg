@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="900" viewBox="0 0 1340 900" font-family="Hiragino Sans, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/>
+    </marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a73e8"/>
+    </marker>
+    <!-- a YouTube-like list: top bar + 2x2 cards -->
+    <g id="list">
+      <rect width="320" height="200" rx="6" fill="#ffffff"/>
+      <rect x="0" y="0" width="320" height="22" rx="6" fill="#f1f3f4"/>
+      <rect x="12" y="7" width="40" height="8" rx="2" fill="#d93025"/>
+      <rect x="236" y="7" width="72" height="8" rx="4" fill="#dadce0"/>
+      <g fill="#dadce0">
+        <rect x="14" y="32" width="140" height="70" rx="4"/>
+        <rect x="166" y="32" width="140" height="70" rx="4"/>
+        <rect x="14" y="134" width="140" height="56" rx="4"/>
+        <rect x="166" y="134" width="140" height="56" rx="4"/>
+      </g>
+      <g fill="#e8eaed">
+        <rect x="14" y="108" width="120" height="7" rx="2"/>
+        <rect x="14" y="119" width="80" height="6" rx="2"/>
+        <rect x="166" y="108" width="120" height="7" rx="2"/>
+        <rect x="166" y="119" width="80" height="6" rx="2"/>
+      </g>
+    </g>
+    <!-- player: video area + progress -->
+    <g id="player">
+      <rect width="320" height="200" rx="6" fill="#202124"/>
+      <path d="M148,82 L148,118 L178,100 z" fill="#ffffff" opacity="0.85"/>
+      <rect x="16" y="178" width="288" height="4" rx="2" fill="#5f6368"/>
+      <rect x="16" y="178" width="110" height="4" rx="2" fill="#d93025"/>
+    </g>
+    <g id="frame">
+      <rect x="-8" y="-8" width="336" height="216" rx="12" fill="#3c4043"/>
+    </g>
+  </defs>
+
+  <rect width="1340" height="900" fill="#ffffff"/>
+
+  <!-- ===== lane A: as usual ===== -->
+  <text x="60" y="50" font-size="22" font-weight="600" fill="#202124">ふだん</text>
+
+  <g transform="translate(60,80)">
+    <use href="#frame"/><use href="#list"/>
+    <circle cx="84" cy="67" r="13" fill="#1a73e8" opacity="0.35"/>
+    <circle cx="84" cy="67" r="5" fill="#1a73e8"/>
+  </g>
+  <text x="220" y="318" font-size="17" fill="#3c4043" text-anchor="middle">YouTube の一覧</text>
+
+  <g transform="translate(960,80)">
+    <use href="#frame"/><use href="#player"/>
+  </g>
+  <text x="1120" y="318" font-size="17" fill="#3c4043" text-anchor="middle">その端末で再生</text>
+
+  <!-- the slot that does not exist yet -->
+  <rect x="502" y="72" width="336" height="216" rx="12" fill="none" stroke="#1a73e8" stroke-width="2" stroke-dasharray="8 6" opacity="0.6"/>
+  <line x1="388" y1="180" x2="948" y2="180" stroke="#5f6368" stroke-width="3" marker-end="url(#ah)"/>
+  <rect x="560" y="160" width="220" height="40" rx="6" fill="#ffffff"/>
+  <text x="670" y="186" font-size="17" fill="#3c4043" text-anchor="middle">カードをタップ → すぐ再生</text>
+
+  <!-- divider -->
+  <line x1="40" y1="358" x2="1300" y2="358" stroke="#e8eaed" stroke-width="2"/>
+
+  <!-- ===== lane B: with this app ===== -->
+  <text x="60" y="404" font-size="22" font-weight="600" fill="#202124">このアプリを入れたとき</text>
+
+  <g transform="translate(60,500)">
+    <use href="#frame"/><use href="#list"/>
+    <circle cx="84" cy="67" r="13" fill="#1a73e8" opacity="0.35"/>
+    <circle cx="84" cy="67" r="5" fill="#1a73e8"/>
+  </g>
+  <text x="220" y="738" font-size="17" fill="#3c4043" text-anchor="middle">YouTube の一覧</text>
+
+  <!-- inserted chooser -->
+  <g transform="translate(510,500)">
+    <rect x="-14" y="-14" width="348" height="228" rx="16" fill="none" stroke="#1a73e8" stroke-width="4"/>
+    <use href="#frame"/><use href="#list"/>
+    <rect width="320" height="200" rx="6" fill="#000000" opacity="0.55"/>
+    <rect x="70" y="18" width="180" height="164" rx="10" fill="#2b2c2f"/>
+    <text x="84" y="42" font-size="10.5" fill="#ffffff">この端末でも同時に再生</text>
+    <rect x="218" y="33" width="20" height="11" rx="5.5" fill="#8ab4f8"/>
+    <circle cx="232" cy="38.5" r="4.5" fill="#ffffff"/>
+    <rect x="80" y="54" width="160" height="30" rx="6" fill="#8ab4f8"/>
+    <path d="M90,62 L90,76 L101,69 z" fill="#202124"/>
+    <text x="108" y="74" font-size="11.5" font-weight="600" fill="#202124">この端末で再生</text>
+    <text x="84" y="104" font-size="9.5" fill="#9aa0a6">別の端末で再生</text>
+    <rect x="80" y="112" width="160" height="28" rx="6" fill="#3c4043"/>
+    <text x="90" y="130" font-size="11" fill="#ffffff">Galaxy Tab S5e</text>
+    <text x="160" y="168" font-size="10" fill="#9aa0a6" text-anchor="middle">キャンセル</text>
+  </g>
+  <rect x="566" y="420" width="208" height="34" rx="17" fill="#1a73e8"/>
+  <text x="670" y="443" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">差し込んだ選択画面</text>
+  <text x="670" y="752" font-size="17" fill="#3c4043" text-anchor="middle">YouTube の上に重ねて表示</text>
+  <text x="670" y="776" font-size="14" fill="#5f6368" text-anchor="middle">TYPE_APPLICATION_OVERLAY</text>
+
+  <!-- lane A slot points to lane B chooser -->
+  <line x1="670" y1="292" x2="670" y2="412" stroke="#1a73e8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ahb)"/>
+
+  <!-- tap hooked -->
+  <line x1="388" y1="600" x2="490" y2="600" stroke="#1a73e8" stroke-width="3" marker-end="url(#ahb)"/>
+  <text x="439" y="582" font-size="15" font-weight="600" fill="#1a73e8" text-anchor="middle">タップを</text>
+  <text x="439" y="626" font-size="15" font-weight="600" fill="#1a73e8" text-anchor="middle">横取り</text>
+  <text x="439" y="646" font-size="12" fill="#5f6368" text-anchor="middle">ユーザー補助</text>
+
+  <!-- result 1: here -->
+  <g transform="translate(960,420)">
+    <use href="#frame"/><use href="#player"/>
+  </g>
+  <text x="1120" y="656" font-size="16" fill="#3c4043" text-anchor="middle">この端末で再生</text>
+
+  <!-- result 2: other device, in sync -->
+  <g transform="translate(1000,690) scale(0.5)">
+    <use href="#frame"/><use href="#player"/>
+    <rect x="30" y="140" width="260" height="30" rx="15" fill="#ffffff" opacity="0.25"/>
+  </g>
+  <g transform="translate(1100,710) scale(0.5)">
+    <use href="#frame"/><use href="#player"/>
+  </g>
+  <text x="1120" y="852" font-size="16" fill="#3c4043" text-anchor="middle">別の端末で再生（2 台で同期）</text>
+  <text x="1120" y="876" font-size="13" fill="#5f6368" text-anchor="middle">LAN で URL を送り、Intent で開く</text>
+
+  <path d="M848,575 C 900,575 900,520 950,520" fill="none" stroke="#5f6368" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M848,625 C 920,625 920,760 990,760" fill="none" stroke="#5f6368" stroke-width="3" marker-end="url(#ah)"/>
+</svg>

@@ -10,7 +10,15 @@ Google Play から入れた YouTube と Disney+ を、別に作った Android �
 
 YouTube では、一覧の番組カードを押すと、すぐにその端末で再生が始まります。このアプリは、そのタップを YouTube に届く前に受け取り、一覧と再生画面の間に選択画面を差し込みます。YouTube の画面遷移はそのままで、選択画面は YouTube の上に重ねて表示しているだけです。「この端末で再生」を選ぶと、ふだんどおりこの端末で再生します。別の端末を選ぶと、動画の URL をその端末へ送り、2 台で再生を始めます。
 
-カメラで 2 台を並べて撮った動画: [YouTube](https://youtu.be/skFwb6G0fPU) / [Disney+](https://youtu.be/6Vk5fZwb9YI)
+カメラで 2 台を並べて撮った動画です。
+
+YouTube（[YouTube で開く](https://youtu.be/skFwb6G0fPU)）:
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/skFwb6G0fPU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+Disney+（[YouTube で開く](https://youtu.be/6Vk5fZwb9YI)）:
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/6Vk5fZwb9YI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 APK は [Releases](https://github.com/aRaikoFunakami/overlay-video-controller/releases/tag/v0.1) に置いています（ビルド不要、手順は「[実際に確認してみる](#実際に確認してみる)」）。ライセンスは MIT です。
 

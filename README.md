@@ -1,5 +1,7 @@
 # YouTube を改変せずに外部のアプリから操作し2 台で同期再生する
 
+[English](README.en.md)
+
 Google Play からインストールした改変なしの YouTube と Disney+ アプリを、別に作った Android アプリから操作し、2 台のタブレットで同じ場面から同期再生させる技術検証を行いました。作成したアプリは公開されている Android API のみ利用し、root化、adb などは使用していません。
 
 ![2 台の同期再生](https://raw.githubusercontent.com/aRaikoFunakami/overlay-video-controller/main/docs/images/sync-youtube.gif)
